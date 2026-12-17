@@ -231,3 +231,8 @@
   .page-cta{display:inline-flex; align-items:center; gap:8px; margin-top:16px; background:var(--gold-deep); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px 18px; border-radius:12px; min-height:44px}
   .page-cta:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
   .article-meta{font-size:12px; color:var(--muted); margin-top:6px}
+
+/* contact page: the published email address */
+.contact-mail { margin: 0.4rem 0 1rem; }
+.contact-mail a { font-size: 1.1rem; font-weight: 700; color: #8a6a1c; text-decoration: none; border-bottom: 2px solid rgba(138,106,28,.45); word-break: break-all; direction: ltr; display: inline-block; unicode-bidi: isolate; }
+.contact-mail a:hover { border-bottom-color: #8a6a1c; }
