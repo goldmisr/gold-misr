@@ -46,6 +46,22 @@ npx surge /path/to/gold-site-live gold-misr.surge.sh
   باستخدامه في تحويل العملات مع الكاش، وممنوع إعادة نشر الفيد نفسه. الـ attribution موجود في الفوتر.
 - **Frankfurter** مش بينفع: مفيش EGP في أسعار البنك المركزي الأوروبي (بيرجع 404).
 
+
+## التشغيل الفعلي (اللي شغال دلوقتي)
+- الريبو: `github.com/goldmisr/gold-misr` (public) — فيه كل الموقع.
+- `.github/workflows/update-prices.yml` بيشتغل كل 10 دقايق: بيجيب الأسعار، بيكتب `data/`، بيعمل كوميت، وبعدها بينشر على **gold-misr.surge.sh**.
+- النشر على surge بيستخدم سيكرتين في الريبو: `SURGE_LOGIN` و `SURGE_TOKEN` (Settings → Secrets and variables → Actions).
+- GitHub Pages مش مفعّل؛ دومين النشر هو `gold-misr.surge.sh` لأنه هو اللي متسجل في أدسنس.
+
+### تحذير مهم
+`data/latest.json` و `data/history.json` ملك الوركفلو. **متضفش الموقع يدويًا من نسخة محلية قديمة**، لأن ده بيرجّع البيانات لآخر قراءة محلية ويمسح اللي الوركفلو كتبه.
+قبل أي نشر يدوي: `curl -s https://raw.githubusercontent.com/goldmisr/gold-misr/main/data/latest.json -o data/latest.json` ونفس الحاجة لـ history.json.
+
+## أدسنس
+- السكريبت في هيد كل صفحة بالـ client `ca-pub-4505462614439403`.
+- `ads.txt` فيه السطر الحقيقي.
+- الأماكن مخفية تمامًا لحد ما تحط رقم الوحدة الإعلانية في `window.__ADS.slots` (في هيد كل صفحة). للفحص: `?ads=debug`.
+
 ## قبل التقديم على أدسنس
 1. دومين حقيقي (subdomain مجاني زي *.surge.sh أو *.github.io مش مضمون مع أدسنس).
 2. `ads.txt` فيه سطر جوجل الحقيقي.
