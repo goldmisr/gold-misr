@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سعر الذهب اليوم في مصر — عيار 21 و24 و18 والجنيه الذهب</title>
+<meta name="description" content="سعر جرام الذهب في مصر محسوبًا من سعر الأونصة العالمي وسعر الدولار، مع تحديث تلقائي وتوضيح الفرق بين السعر المحسوب وسعر المحل.">
+<meta name="theme-color" content="#faf7f2">
+<link rel="stylesheet" href="assets/site.css">
+<!--
+  v2 — real data layer.
+  · Prices are COMPUTED from spot gold (gold-api.com) × USD/EGP (open.er-api.com).
+  · assets/data.js holds all the logic; data/latest.json (written by the GitHub Action)
+    is preferred when it is fresh, otherwise the page fetches the two APIs itself.
+  · Ad slots A and B are AdSense-ready placeholders; no network code until approval.
+-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4505462614439403" crossorigin="anonymous"></script>
+<script>
+  /* أدسنس: لو مفيش وحدة إعلانية معرّفة تحت، مكان الإعلان بيختفي تمامًا (مش مستطيل فاضي).
+     لفحص الشكل: ?ads=debug */
+  window.__ADS = { client: 'ca-pub-4505462614439403', slots: { 'under-price': '', 'mid-content': '' } };
+  (function () {
+    var has = Object.keys(window.__ADS.slots).some(function (k) { return window.__ADS.slots[k]; });
+    if (has) document.documentElement.className += ' ads-on';
+    if (/[?&]ads=debug/.test(location.search)) document.documentElement.className += ' ads-debug';
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ذهب</span>
+      <div>
+        <div class="brand-name">ذهب مصر</div>
+        <div class="brand-sub">سعر محسوب من الأونصة العالمية والدولار</div>
+      </div>
+    </div>
+    <div class="head-meta">
+      <span class="pill pill-closed" id="market-chip">جارٍ التحديث…</span>
+      <span class="head-date" id="today">—</span>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="أقسام الموقع">
+    <div class="wrap">
+      <a href="./" aria-current="page">الأسعار</a>
+      <a href="article-workmanship.html">المصنعية</a>
+      <a href="article-karats.html">العيارات</a>
+      <a href="article-selling.html">البيع والشراء</a>
+      <a href="about.html">عن الموقع</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p class="demo-banner" role="note">
+      <strong>الأرقام هنا محسوبة، مش سعر محل.</strong>
+      بنحسبها من سعر أونصة الذهب في السوق العالمي ومن سعر الدولار الرسمي.
+      سعر الصاغة في مصر أعلى من الرقم المحسوب بحوالي <bdi class="num">3.5%</bdi> إلى <bdi class="num">4.3%</bdi>
+      قبل المصنعية، وبيختلف من محل لمحل.
+      <span id="notice-line" class="muted"></span>
+    </p>
+
+    <div class="update-bar">
+      <span class="dot" aria-hidden="true"></span>
+      <span>آخر تحديث: <b id="updated">—</b> بتوقيت القاهرة</span>
+      <span class="update-demo" id="source-line">سعر الأونصة: —</span>
+    </div>
+
+    <noscript><p class="demo-banner"><strong>الصفحة محتاجة جافاسكريبت.</strong> السعر بيتحسب لحظة ما تفتح الصفحة من مصدرين عالميين، فمن غير جافاسكريبت مفيش أرقام تتعرض.</p></noscript>
+
+    <!-- ============ headline price ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <h1 id="hero-title">سعر جرام عيار 21 المحسوب</h1>
+        <span class="pill pill-live" id="hero-state">محسوب</span>
+      </div>
+      <div class="hero-price">
+        <span class="big num" id="p21">—</span>
+        <span class="unit">ج.م / جرام</span>
+      </div>
+      <div class="hero-meta">
+        <div class="bs">
+          <span class="bs-label">تقدير سعر المحل (قبل المصنعية)</span>
+          <span class="bs-val range" id="shop21">—</span>
+        </div>
+        <div class="bs">
+          <span class="bs-label">التغير عن أمس</span>
+          <span class="bs-val num" id="chg21">—</span>
+        </div>
+      </div>
+      <p class="hero-note">السعر المحسوب = قيمة الجرام من الأونصة × سعر الدولار × (21 ÷ 24). من غير مصنعية ولا دمغة.</p>
+    </section>
+
+    <!-- ============ other karats ============ -->
+    <section class="karats" aria-label="عيارات تانية والجنيه الذهب">
+      <article class="kcard">
+        <div class="kcard-head">
+          <h3>عيار 24</h3>
+          <div class="now"><bdi class="num" id="k24">—</bdi> <small>ج.م</small></div>
+        </div>
+        <p class="shop">سعر المحل المتوقع: <b class="num" id="shop24">—</b></p>
+        <div class="kcard-foot">
+          <span class="muted small" id="chg24">—</span>
+        </div>
+      </article>
+
+      <article class="kcard">
+        <div class="kcard-head">
+          <h3>عيار 18</h3>
+          <div class="now"><bdi class="num" id="k18">—</bdi> <small>ج.م</small></div>
+        </div>
+        <p class="shop">سعر المحل المتوقع: <b class="num" id="shop18">—</b></p>
+        <div class="kcard-foot">
+          <span class="muted small" id="chg18">—</span>
+        </div>
+      </article>
+
+      <article class="kcard">
+        <div class="kcard-head">
+          <h3>الجنيه الذهب</h3>
+          <div class="now"><bdi class="num" id="kp">—</bdi> <small>ج.م</small></div>
+        </div>
+        <p class="shop">سعر المحل المتوقع: <b class="num" id="shopp">—</b></p>
+        <div class="kcard-foot">
+          <span class="muted small" id="chgp">—</span>
+        </div>
+        <p class="kcard-note">8 جرام عيار 21</p>
+      </article>
+    </section>
+
+    <!-- ================= AD SLOT A =================
+     تحت الأسعار. الصندوق بيحجز مساحته (320x100 موبايل / 970x90 ديسكتوب) عشان مفيش قفزة
+     لما الإعلان يتحمّل. لو مفيش إعلان، ads.js بيخفيه تمامًا.
+     لتفعيله: حط رقم الوحدة الإعلانية من أدسنس في __ADS.slots['under-price'] فوق في الهيد.
+============================================= -->
+    <div class="ad-slot ad-a" data-ad-slot="under-price" role="complementary" aria-label="مساحة إعلان تحت الأسعار">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4505462614439403" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <span class="ad-slot-tag">مساحة إعلان</span>
+      <span class="ad-slot-size">320×100 · 970×90</span>
+    </div>
+
+    <!-- ============ context ============ -->
+    <section class="section" aria-labelledby="ctx-title">
+      <div class="section-head">
+        <h2 id="ctx-title">الأرقام اللي بنحسب منها</h2>
+        <span class="hint" id="ctx-hint">لحظة بلحظة</span>
+      </div>
+      <div class="context">
+        <div class="ctx">
+          <span class="ctx-label">أونصة الذهب عالميًا</span>
+          <span class="ctx-val"><bdi class="num" id="spot">—</bdi></span>
+          <span class="ctx-delta muted" id="spot-time">—</span>
+        </div>
+        <div class="ctx">
+          <span class="ctx-label">الدولار الأمريكي</span>
+          <span class="ctx-val"><bdi class="num" id="fx">—</bdi> <small class="unit-mini">ج.م</small></span>
+          <span class="ctx-delta muted" id="fx-time">—</span>
+        </div>
+        <p class="context-note">
+          سعر الأونصة من <bdi>gold-api.com</bdi> (سوق الذهب العالمي)، وسعر الدولار من سعر مرجعي يومي محدَّث.
+          الرقمين دول هما كل اللي بندخله في الحساب، ومفيش أي سعر محلي بناخده من حد.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 24h chart ============ -->
+    <section class="section" aria-labelledby="chart-title">
+      <div class="section-head">
+        <h2 id="chart-title">حركة عيار 21 المحسوب</h2>
+        <span class="hint" id="chart-hint">آخر 24 ساعة من قراءاتنا</span>
+      </div>
+      <div class="card">
+        <div class="chart-head">
+          <div class="chips">
+            <span class="chip">دلوقتي <b class="num" id="ch-now">—</b></span>
+            <span class="chip">أعلى <b class="num" id="ch-high">—</b></span>
+            <span class="chip">أقل <b class="num" id="ch-low">—</b></span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg class="chart" id="chart" viewBox="0 0 600 200" role="img"
+               aria-label="رسم بياني لسعر جرام عيار 21 المحسوب خلال آخر 24 ساعة"></svg>
+          <div class="chart-axis" aria-hidden="true">
+            <span>قبل 24 ساعة</span><span>قبل 18</span><span>قبل 12</span><span>قبل 6</span><span>الآن</span>
+          </div>
+        </div>
+        <p class="chart-empty" id="chart-empty" hidden>
+          الرسم بيتبني من قراءاتنا كل 10 دقايق. لسه مفيش قراءات كفاية في آخر 24 ساعة — هيظهر تلقائي أول ما تتجمع.
+        </p>
+        <p class="small muted" id="chart-note" style="margin-top:10px">
+          الرسم لسعر الجرام المحسوب، مش لسعر المحل. الفرق بينهم ثابت تقريبًا، فالشكل واحد.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= AD SLOT B =================
+     وسط المحتوى، بين الرسم والحاسبة. نفس القاعدة: مساحة محجوزة (300x250 / 728x90)،
+     وبتختفي لو مفيش إعلان. لتفعيله: __ADS.slots['mid-content'].
+============================================= -->
+    <div class="ad-slot ad-b" data-ad-slot="mid-content" role="complementary" aria-label="مساحة إعلان وسط المحتوى">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4505462614439403" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <span class="ad-slot-tag">مساحة إعلان</span>
+      <span class="ad-slot-size">300×250 · 728×90</span>
+    </div>
+
+    <!-- ============ workmanship calculator ============ -->
+    <section class="section" aria-labelledby="calc-title">
+      <div class="section-head">
+        <h2 id="calc-title">حاسبة المصنعية</h2>
+        <span class="hint">السعر المحسوب + مصنعية المحل</span>
+      </div>
+      <div class="card calc">
+        <div class="calc-left">
+          <div class="field">
+            <label id="karat-label">العيار</label>
+            <div class="seg" role="group" aria-labelledby="karat-label">
+              <button type="button" data-karat="24" aria-pressed="false">24</button>
+              <button type="button" data-karat="21" aria-pressed="true">21</button>
+              <button type="button" data-karat="18" aria-pressed="false">18</button>
+            </div>
+          </div>
+          <div class="inputs">
+            <div class="field">
+              <label for="grams">الوزن (جرام)</label>
+              <input class="inp" id="grams" type="number" inputmode="decimal" min="0" step="0.1" value="5">
+            </div>
+            <div class="field">
+              <label for="work">المصنعية (ج.م / جرام)</label>
+              <input class="inp" id="work" type="number" inputmode="decimal" min="0" step="5" value="150">
+            </div>
+          </div>
+          <p class="calc-note">المصنعية بتختلف من محل لمحل ومن قطعة لقطعة. الرقم اللي بتكتبه هو اللي بتدفعه للمحل فوق سعر الجرام.</p>
+        </div>
+
+        <div class="total" aria-live="polite">
+          <span class="total-label">الإجمالي التقريبي</span>
+          <div class="total-val"><bdi class="num" id="total">—</bdi> <small>ج.م</small></div>
+          <ul class="breakdown">
+            <li><span>قيمة الذهب <span class="sub" id="gold-line">—</span></span><b><bdi class="num" id="gold-val">—</bdi></b></li>
+            <li><span>المصنعية <span class="sub" id="work-line">—</span></span><b><bdi class="num" id="work-val">—</bdi></b></li>
+          </ul>
+        </div>
+      </div>
+      <p class="calc-note" style="margin-top:8px">
+        الحساب مش شامل الدمغة ولا ضريبة القيمة المضافة. لو هتشتري من محل، توقع رقم أعلى من كده بحوالي <bdi class="num">3.5%</bdi> إلى <bdi class="num">4.3%</bdi> قبل المصنعية.
+      </p>
+    </section>
+
+    <!-- ============ how we compute ============ -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-head"><h2 id="how-title">إزاي بنحسب السعر</h2></div>
+      <div class="card">
+        <p style="font-size:14px; color:var(--ink-2)">بنحسب سعر الجرام من حاجتين بس: سعر الأونصة عالميًا، وسعر الدولار مقابل الجنيه.</p>
+        <div class="formula" style="margin-top:12px">
+          <code>gram24 = (spotUSD / 31.1035) * usdEgp</code>
+          <code>gram21 = gram24 * 21 / 24</code>
+          <p class="small muted" style="margin-top:8px">
+            الأونصة = 31.1035 جرام. بعد كده بنضرب في نسبة العيار: عيار 24 = 100%، عيار 21 = 87.5%، عيار 18 = 75%.
+            والجنيه الذهب = 8 جرام من عيار 21.
+          </p>
+        </div>
+        <ul class="note-list" style="margin-top:14px">
+          <li><b>ليه الرقم ده مش سعر المحل؟</b> لأن المحل بيبيع بسعر السوق المحلي، واللي بيبقى أعلى من الحساب ده بحوالي 3.5% إلى 4.3%، وكمان بيضيف مصنعية ودمغة.</li>
+          <li><b>التغير عن أمس</b> بنحسبه من قراءاتنا المحفوظة، مش من أي مصدر خارجي. لو لسه مفيش قراءة قديمة كفاية، بنكتب «—» بصراحة.</li>
+          <li><b>وقت إغلاق السوق:</b> الذهب بيقفل من الجمعة 5 العصر بتوقيت نيويورك لحد الأحد 6 المغرب. في الوقت ده السعر بيفضل ثابت، وبنكتب «السوق مغلق» ومش بنقول إنه متأخر.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ honest note ============ -->
+    <section class="section" aria-labelledby="note-title">
+      <div class="section-head"><h2 id="note-title">قبل ما تعتمد على الأرقام</h2></div>
+      <div class="card">
+        <ul class="note-list">
+          <li><b>ده سعر محسوب، مش عرض سعر.</b> مفيش محل ورا الموقع ده، ومفيش حد بيبيع أو بيشتري من خلاله.</li>
+          <li><b>سعر الصاغة بيفرق.</b> بيتغير على مدار اليوم، وبيفرق من محافظة لمحافظة ومن محل لمحل، وبيتحسب بالسوق المحلي مش بالحساب ده لوحده.</li>
+          <li><b>لما تشتري</b> بتدفع سعر الجرام + المصنعية + الدمغة. <b>ولما تبيع</b> المحل بيحسب سعر الجرام من غير المصنعية، فبترجعلك قيمة الذهب بس.</li>
+          <li><b>الموقع مش نصيحة استثمارية</b> ومش وسيط. اتأكد من المحل بنفسك قبل أي عملية.</li>
+          <li><b>لو الأرقام بقت قديمة</b> هنكتب «الأسعار متوقفة» بدل ما نعرض رقم قديم كأنه حالي.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ articles ============ -->
+    <section class="section" aria-labelledby="art-title">
+      <div class="section-head">
+        <h2 id="art-title">افهم قبل ما تشتري</h2>
+        <a class="hint" href="articles.html">كل المقالات ←</a>
+      </div>
+      <div class="articles">
+        <a class="acard" href="article-workmanship.html">
+          <h3>المصنعية: أكبر رقم مش بيتكلم عنه حد</h3>
+          <p>ليه قطعتين نفس الوزن ونفس العيار بيتفرق سعرهم بمئات الجنيهات، وإزاي تعرف المصنعية قبل ما تدفع.</p>
+          <span class="readmore">اقرأ ←</span>
+        </a>
+        <a class="acard" href="article-karats.html">
+          <h3>عيار 24 و21 و18: الفرق الحقيقي</h3>
+          <p>النسبة بتفرق في السعر والسُمك والاستخدام. إيه المناسب للاستخدام اليومي وإيه المناسب للتخزين.</p>
+          <span class="readmore">اقرأ ←</span>
+        </a>
+        <a class="acard" href="article-selling.html">
+          <h3>إزاي تبيع ذهبك من غير ما تخسر</h3>
+          <p>الخطوات اللي بيفرق معاها السعر: الوزن قبل ما تروح، الفاتورة، والفرق بين سعر الشراء والبيع.</p>
+          <span class="readmore">اقرأ ←</span>
+        </a>
+        <a class="acard" href="article-gold-pound.html">
+          <h3>الجنيه الذهب: إمتى يكون أوفر</h3>
+          <p>الجنيه 8 جرام من عيار 21. إمتى الفرق بينه وبين الجرام العادي يبقى في مصلحتك.</p>
+          <span class="readmore">اقرأ ←</span>
+        </a>
+        <a class="acard" href="article-computed-price.html">
+          <h3>إزاي بنحسب السعر، وليه مش زي سعر المحل</h3>
+          <p>الحساب كله على صفحة واحدة: من الأونصة للجرام، ومن الدولار للجنيه. والفرق مكتوب مش مخفي.</p>
+          <span class="readmore">اقرأ ←</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>ذهب مصر — أسعار محسوبة، مش أسعار محلات</span>
+    <div class="foot-links">
+      <a href="about.html">عن الموقع</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="contact.html">تواصل</a>
+      <a href="article-workmanship.html">المصنعية</a>
+    </div>
+    <span class="small">الأسعار استرشادية ومحسوبة من مصادر عالمية. · سعر الصرف: <a href="https://www.exchangerate-api.com" rel="nofollow noopener" target="_blank">Rates By Exchange Rate API</a></span>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/ads.js"></script>
+</body>
+</html>
