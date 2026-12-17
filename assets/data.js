@@ -188,11 +188,21 @@
     var up = state.generatedAt ? cairoTime(state.generatedAt) : '—';
     setText('updated', up);
     setText('today', cairoDate(new Date()));
-    setText('source-line', 'سعر الأونصة: $' + state.spot.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' · الدولار: ' + state.fx.toFixed(2) + ' ج.م');
+    setText('source-line', sourceStatus());
 
     renderStatus();
     renderChart(p);
     if (window.__calcUpdate) window.__calcUpdate();
+  }
+
+
+  function sourceStatus() {
+    var spot = 'الأونصة ' + (state.spot ? ('$' + state.spot.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) : 'غير متاحة');
+    if (state.spotAt) spot += ' (آخر قراءة ' + cairoTime(state.spotAt) + ')';
+    var fx = 'الدولار ' + (state.fx ? state.fx.toFixed(2) : 'غير متاح');
+    if (state.fxDate) fx += ' (' + arDate(state.fxDate) + ')';
+    var mode = state.source === 'api' ? 'قراءة مباشرة الآن' : (state.generatedAt ? 'من آخر قراءة مخزّنة' : '');
+    return 'المصادر: ' + spot + ' · ' + fx + (mode ? ' · ' + mode : '');
   }
 
   function renderStatus() {
@@ -204,7 +214,14 @@
       chip.className = 'pill pill-stale';
       chip.textContent = 'الأسعار متوقفة';
       if (heroState) { heroState.className = 'pill pill-stale'; heroState.textContent = 'غير محدّث'; }
-      if (notice) notice.textContent = 'آخر محاولة تحديث فشلت، فالأرقام المعروضة هي آخر قراءة ناجحة ووقتها مكتوب فوق.';
+      var when = state.generatedAt ? (cairoTime(state.generatedAt) + ' بتوقيت القاهرة') : '';
+      if (notice) {
+        notice.textContent = when
+          ? ('تعذر تحديث الأسعار دلوقتي. الأرقام اللي على الصفحة من آخر قراءة ناجحة الساعة ' + when + '، والمصادر مش متاحة — يعني ممكن تكون قديمة.')
+          : 'تعذر تحديث الأسعار، ومفيش قراءة ناجحة محفوظة نعرضها. جرّب تحديث الصفحة بعد شوية.';
+      }
+      var sl = $('source-line');
+      if (sl) sl.textContent = when ? (sourceStatus() + ' · تعذر التحديث الآن') : 'المصادر: غير متاحة';
       return;
     }
     if (state.market === 'closed') {
