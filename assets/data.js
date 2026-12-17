@@ -215,6 +215,24 @@
     if (notice) notice.textContent = '';
   }
 
+
+  /* محور الرسم: بنقول المدة الحقيقية، مش 24 ساعة وخلاص */
+  function labelAxis(pts) {
+    var axis = document.querySelector('.chart-axis');
+    var hint = $('chart-hint');
+    if (!axis || !pts.length) return;
+    var spanMs = new Date(pts[pts.length - 1].t).getTime() - new Date(pts[0].t).getTime();
+    var mins = Math.round(spanMs / 60000);
+    if (spanMs >= 20 * 3600 * 1000) {
+      axis.innerHTML = '<span>قبل 24 ساعة</span><span>قبل 18</span><span>قبل 12</span><span>قبل 6</span><span>الآن</span>';
+      if (hint) hint.textContent = 'آخر 24 ساعة من قراءاتنا';
+      return;
+    }
+    var label = mins < 90 ? ('منذ ' + mins + ' دقيقة') : ('منذ ' + Math.round(mins / 60) + ' ساعة');
+    axis.innerHTML = '<span>' + label + '</span><span></span><span></span><span></span><span>الآن</span>';
+    if (hint) hint.textContent = 'من أول قراءة (' + label + ') — بيتمدد لـ24 ساعة مع الوقت';
+  }
+
   /* ---------- chart ---------- */
   function renderChart(p) {
     var svg = $('chart'); if (!svg) return;
@@ -239,6 +257,7 @@
     }
     var emptyEl = $('chart-empty'); if (emptyEl) emptyEl.hidden = true;
     svg.style.display = 'block';
+    labelAxis(pts);
     var W = 600, H = 200, P = 12;
     var t0 = new Date(pts[0].t).getTime(), t1 = new Date(pts[pts.length - 1].t).getTime() || t0 + 1;
     var vals = pts.map(function (x) { return x.p21; });
