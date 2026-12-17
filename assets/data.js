@@ -5,7 +5,7 @@
   'use strict';
 
   var OZ = 31.1034768;
-  var SHOP_LOW = 1.035, SHOP_HIGH = 1.043;   // الفرق المعتاد بين السوق المحلي والحساب
+  var SHOP_LOW = 1.03, SHOP_HIGH = 1.045;    // مدى الفرق بين السوق المحلي والحساب (اتوسّع بعد قراءة سوق 3.1%)
   var FRESH_MS = 30 * 60 * 1000;             // قراءة أحدث من 30 دقيقة تعتبر حالية
   var API_SPOT = 'https://api.gold-api.com/price/XAU';
   var API_FX = 'https://open.er-api.com/v6/latest/USD';
@@ -130,7 +130,8 @@
     if (!state.spot || !state.fx) return null;
     var g24 = (state.spot / OZ) * state.fx;
     return {
-      '24': g24, '21': g24 * 21 / 24, '18': g24 * 18 / 24, pound: g24 * 21 / 24 * 8
+      '24': g24, '22': g24 * 22 / 24, '21': g24 * 21 / 24, '18': g24 * 18 / 24, '14': g24 * 14 / 24,
+      pound: g24 * 21 / 24 * 8
     };
   }
   function shopRange(v) { return 'من ' + fmt(v * SHOP_LOW) + ' إلى ' + fmt(v * SHOP_HIGH); }
@@ -154,19 +155,23 @@
   function renderPrices() {
     var p = prices();
     if (!p) return;
-    window.PRICES = { '24': p['24'], '21': p['21'], '18': p['18'] };
+    window.PRICES = { '24': p['24'], '22': p['22'], '21': p['21'], '18': p['18'], '14': p['14'] };
 
     setText('p21', money(p['21']));
     setText('k24', money(p['24']));
+    setText('k22', money(p['22']));
     setText('k18', money(p['18']));
+    setText('k14', money(p['14']));
     setText('kp', money(p.pound));
     setText('shop21', shopRange(p['21']));
     setText('shop24', shopRange(p['24']));
+    setText('shop22', shopRange(p['22']));
     setText('shop18', shopRange(p['18']));
+    setText('shop14', shopRange(p['14']));
     setText('shopp', shopRange(p.pound));
 
     var c = changeFor(p['21']);
-    [['chg21', p['21']], ['chg24', p['24']], ['chg18', p['18']], ['chgp', p.pound]].forEach(function (pair) {
+    [['chg21', p['21']], ['chg24', p['24']], ['chg22', p['22']], ['chg18', p['18']], ['chg14', p['14']], ['chgp', p.pound]].forEach(function (pair) {
       var el = $(pair[0]); if (!el) return;
       if (!c) { el.textContent = (pair[0] === 'chg21' ? '—' : 'التغير عن أمس: —'); el.className = (pair[0] === 'chg21' ? 'muted' : 'muted small'); return; }
       var abs = pair[1] * c.pct / 100;

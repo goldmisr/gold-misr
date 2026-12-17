@@ -59,7 +59,7 @@
     <p class="demo-banner" role="note">
       <strong>الأرقام هنا محسوبة، مش سعر محل.</strong>
       بنحسبها من سعر أونصة الذهب في السوق العالمي ومن سعر الدولار الرسمي.
-      سعر الصاغة في مصر أعلى من الرقم المحسوب بحوالي <bdi class="num">3.5%</bdi> إلى <bdi class="num">4.3%</bdi>
+      سعر الصاغة في مصر أعلى من الرقم المحسوب بحوالي <bdi class="num">3%</bdi> إلى <bdi class="num">4.5%</bdi>
       قبل المصنعية، وبيختلف من محل لمحل.
       <span id="notice-line" class="muted"></span>
     </p>
@@ -110,12 +110,34 @@
 
       <article class="kcard">
         <div class="kcard-head">
+          <h3>عيار 22</h3>
+          <div class="now"><bdi class="num" id="k22">—</bdi> <small>ج.م</small></div>
+        </div>
+        <p class="shop">سعر المحل المتوقع: <b class="num" id="shop22">—</b></p>
+        <div class="kcard-foot">
+          <span class="muted small" id="chg22">—</span>
+        </div>
+      </article>
+
+      <article class="kcard">
+        <div class="kcard-head">
           <h3>عيار 18</h3>
           <div class="now"><bdi class="num" id="k18">—</bdi> <small>ج.م</small></div>
         </div>
         <p class="shop">سعر المحل المتوقع: <b class="num" id="shop18">—</b></p>
         <div class="kcard-foot">
           <span class="muted small" id="chg18">—</span>
+        </div>
+      </article>
+
+      <article class="kcard">
+        <div class="kcard-head">
+          <h3>عيار 14</h3>
+          <div class="now"><bdi class="num" id="k14">—</bdi> <small>ج.م</small></div>
+        </div>
+        <p class="shop">سعر المحل المتوقع: <b class="num" id="shop14">—</b></p>
+        <div class="kcard-foot">
+          <span class="muted small" id="chg14">—</span>
         </div>
       </article>
 
@@ -219,8 +241,10 @@
             <label id="karat-label">العيار</label>
             <div class="seg" role="group" aria-labelledby="karat-label">
               <button type="button" data-karat="24" aria-pressed="false">24</button>
+              <button type="button" data-karat="22" aria-pressed="false">22</button>
               <button type="button" data-karat="21" aria-pressed="true">21</button>
               <button type="button" data-karat="18" aria-pressed="false">18</button>
+              <button type="button" data-karat="14" aria-pressed="false">14</button>
             </div>
           </div>
           <div class="inputs">
@@ -246,7 +270,7 @@
         </div>
       </div>
       <p class="calc-note" style="margin-top:8px">
-        الحساب مش شامل الدمغة ولا ضريبة القيمة المضافة. لو هتشتري من محل، توقع رقم أعلى من كده بحوالي <bdi class="num">3.5%</bdi> إلى <bdi class="num">4.3%</bdi> قبل المصنعية.
+        الحساب مش شامل الدمغة ولا ضريبة القيمة المضافة. لو هتشتري من محل، توقع رقم أعلى من كده بحوالي <bdi class="num">3%</bdi> إلى <bdi class="num">4.5%</bdi> قبل المصنعية.
       </p>
     </section>
 
@@ -259,12 +283,12 @@
           <code>gram24 = (spotUSD / 31.1035) * usdEgp</code>
           <code>gram21 = gram24 * 21 / 24</code>
           <p class="small muted" style="margin-top:8px">
-            الأونصة = 31.1035 جرام. بعد كده بنضرب في نسبة العيار: عيار 24 = 100%، عيار 21 = 87.5%، عيار 18 = 75%.
+            الأونصة = 31.1035 جرام. بعد كده بنضرب في نسبة العيار: عيار 24 = 100%، عيار 22 = 91.7%، عيار 21 = 87.5%، عيار 18 = 75%، عيار 14 = 58.3%.
             والجنيه الذهب = 8 جرام من عيار 21.
           </p>
         </div>
         <ul class="note-list" style="margin-top:14px">
-          <li><b>ليه الرقم ده مش سعر المحل؟</b> لأن المحل بيبيع بسعر السوق المحلي، واللي بيبقى أعلى من الحساب ده بحوالي 3.5% إلى 4.3%، وكمان بيضيف مصنعية ودمغة.</li>
+          <li><b>ليه الرقم ده مش سعر المحل؟</b> لأن المحل بيبيع بسعر السوق المحلي، واللي بيبقى أعلى من الحساب ده بحوالي 3% إلى 4.5%، وكمان بيضيف مصنعية ودمغة.</li>
           <li><b>التغير عن أمس</b> بنحسبه من قراءاتنا المحفوظة، مش من أي مصدر خارجي. لو لسه مفيش قراءة قديمة كفاية، بنكتب «—» بصراحة.</li>
           <li><b>وقت إغلاق السوق:</b> الذهب بيقفل من الجمعة 5 العصر بتوقيت نيويورك لحد الأحد 6 المغرب. في الوقت ده السعر بيفضل ثابت، وبنكتب «السوق مغلق» ومش بنقول إنه متأخر.</li>
         </ul>
